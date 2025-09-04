@@ -4,17 +4,10 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, Heart, MessageCircle, Share } from 'lucide-react';
 
+import { AdVariation } from '../types';
+
 interface AdCardProps {
-  variation: {
-    id: string;
-    adCopy: string;
-    visualAssetUrl: string;
-    performanceData?: {
-      views: number;
-      engagement: number;
-      clicks: number;
-    };
-  };
+  variation: AdVariation;
   variant?: 'generated' | 'preview';
   index?: number;
 }
@@ -52,7 +45,7 @@ export function AdCard({ variation, variant = 'generated', index = 0 }: AdCardPr
           )}
           <img
             src={variation.visualAssetUrl}
-            alt={`Ad variation ${variation.id}`}
+            alt={`Ad variation ${variation.variationId}`}
             className={`w-full h-full object-cover transition-opacity duration-300 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}

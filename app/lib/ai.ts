@@ -1,13 +1,16 @@
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENROUTER_API_KEY,
-  baseURL: "https://openrouter.ai/api/v1",
-  dangerouslyAllowBrowser: true,
-});
+function getOpenAIClient() {
+  return new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY || process.env.OPENROUTER_API_KEY || 'placeholder',
+    baseURL: "https://openrouter.ai/api/v1",
+    dangerouslyAllowBrowser: true,
+  });
+}
 
 export async function generateAdCopy(productDescription: string, variations: number = 3) {
   try {
+    const openai = getOpenAIClient();
     const response = await openai.chat.completions.create({
       model: 'google/gemini-2.0-flash-001',
       messages: [
@@ -48,6 +51,7 @@ export async function generateAdCopy(productDescription: string, variations: num
 
 export async function generateImageVariations(originalImageUrl: string, variations: number = 3) {
   try {
+    const openai = getOpenAIClient();
     // For now, we'll generate new images based on the product description
     // In a real implementation, you'd use image-to-image generation
     const response = await openai.images.generate({
@@ -77,7 +81,7 @@ export async function generateImageVariations(originalImageUrl: string, variatio
     
     return results.map((result, index) => ({
       id: `image_${index + 1}`,
-      url: result.data[0]?.url || originalImageUrl
+      url: result.data?.[0]?.url || originalImageUrl
     }));
   } catch (error) {
     console.error('Error generating image variations:', error);
@@ -91,6 +95,7 @@ export async function generateImageVariations(originalImageUrl: string, variatio
 
 export async function analyzeImageForDescription(imageFile: File): Promise<string> {
   try {
+    const openai = getOpenAIClient();
     // Convert file to base64
     const base64 = await new Promise<string>((resolve) => {
       const reader = new FileReader();
