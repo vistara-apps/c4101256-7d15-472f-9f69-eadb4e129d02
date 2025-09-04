@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "AdSparkr",
+    "subtitle": "Built with Zara",
+    "description": "AdSparkr is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://c41012567d15472f9f69eadb4e129d02-3uti-6f08nynvo-vistara.vercel.app",
+    "splashImageUrl": "https://c41012567d15472f9f69eadb4e129d02-3uti-6f08nynvo-vistara.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://c41012567d15472f9f69eadb4e129d02-3uti-6f08nynvo-vistara.vercel.app/image.png",
+    "tagline": "AdSparkr",
+    "screenshotUrls": [
+      "https://c41012567d15472f9f69eadb4e129d02-3uti-6f08nynvo-vistara.vercel.app/screenshot.png",
+      "https://c41012567d15472f9f69eadb4e129d02-3uti-6f08nynvo-vistara.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://c41012567d15472f9f69eadb4e129d02-3uti-6f08nynvo-vistara.vercel.app/api/webhook"
+  }
+}

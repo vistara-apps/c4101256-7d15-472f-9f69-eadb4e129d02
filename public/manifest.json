@@ -1,0 +1,14 @@
+{
+  "name": "AdSparkr",
+  "description": "AdSparkr is a Base Mini App built with Zara.",
+  "image": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=OG",
+  "external_url": "https://c4101256-7d15-472f-9f69-eadb4e129d02.vistara.dev",
+  "properties": {
+    "app": {
+      "name": "AdSparkr",
+      "description": "AdSparkr is a Base Mini App built with Zara.",
+      "url": "https://c4101256-7d15-472f-9f69-eadb4e129d02.vistara.dev",
+      "icon": "https://0co.to/images/zara-2.png"
+    }
+  }
+}
